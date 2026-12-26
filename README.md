@@ -1,62 +1,48 @@
-# OV
+# Oktay Valiyev
 
-Build event-driven infrastructure to analyze high-frequency market mechanics — vectorized data pipelines, Bayesian econometric models, and real-time order book engines. My work focuses on quantifying liquidity phase transitions, adverse selection dynamics, and macro-shock transmission in FX and crypto markets.
+Market microstructure, tick data, backtest auditing.
 
+### [open-quant-sprint](https://github.com/valiyevoktay-cmd/open-quant-sprint)
 
----
+Backtest and look-ahead audit for hourly strategies on 20 Binance USD-M perpetuals.
 
-##  Featured Projects
+- Causality check: weights on truncated panels must match full-panel weights within 1e-9
+- Net Sharpe at 5 bps on the full panel and on the last 30%, 1h lag test, block-bootstrap intervals
+- SHA-256 code freeze, holdout run (864h), forward run (360h)
+- 14 contributors, 32 merged PRs
 
-### [Caspian Alpha](https://github.com/valiyevoktay-cmd/caspian-alpha-hft-microstructure-tracker) — Market Microstructure & OFI Engine
-> Event-driven research environment for real-time Level 2 order book analysis
+### [nordic_void_engine](https://github.com/valiyevoktay-cmd/nordic_void_engine)
 
-- **O(1) State Machine:** Dictionary-based local L2 book reconstruction; ~55 µs end-to-end tick processing pipeline
-- **Multi-Factor Liquidity Analysis:** Vectorized OFI, Order Book Imbalance (OBI), Z-score normalized anomaly detection
-- **Adverse Selection Modeling:** Empirical event studies quantifying liquidity evaporation before macro shocks (25.6% depth drop at T−30s)
-- **Full Stack:** `asyncio` WebSocket ingestion → SQLite WAL → Streamlit/Plotly dashboard; Docker + GitHub Actions CI/CD
+EUR/SEK and EUR/NOK top-of-book liquidity around central-bank rate decisions, 2014-2026.
 
----
+- Dukascopy .bi5 parser, vectorized event detection
+- Beta-Binomial and Gaussian mixture models in PyMC, PSIS-LOO comparison
+- Paper: [SSRN 6771542](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771542)
 
-### [Caspian Contagion](https://github.com/valiyevoktay-cmd/CaspianContagion) — Hawkes Process Toxicity Engine
-> Detects self-exciting order flow contagion via MLE-calibrated Hawkes processes
+### [CaspianContagion](https://github.com/valiyevoktay-cmd/CaspianContagion)
 
-- **Contagion Condition Index (CCI = α/β):** Killswitch triggers when CCI ≥ 1.0, halting virtual market-making against informed flow
-- **O(N) Recursive Kernel:** $R(i) = e^{-\beta \Delta t}(1 + R(i-1))$ for efficient L-BFGS-B log-likelihood optimization
-- **Zero-Flicker HFT Terminal:** `uirevision='constant'` + WebGL Plotly eliminates re-render tearing at 1Hz autonomous refresh
+Hawkes process on live Binance order flow.
 
----
+- asyncio L2 WebSocket ingester
+- MLE with L-BFGS-B, O(N) recursive log-likelihood
+- Quoting halt in simulation at branching ratio >= 1
 
-### [Nordic Void](https://github.com/valiyevoktay-cmd/nordic_void_engine) — FX Microstructure Research Engine
-> Millisecond-level quantification of liquidity vacuums surrounding Riksbank & Norges Bank rate decisions
+### [caspian-alpha](https://github.com/valiyevoktay-cmd/caspian-alpha-hft-microstructure-tracker)
 
-- **Research Result:** Mapped 5.3-sigma anomaly threshold isolating endogenous liquidity withdrawal preceding monetary policy events across EUR/SEK and EUR/NOK (2014–2026)
-- **Bayesian Inference:** PyMC NUTS sampling, Beta-Binomial failure modeling, PSIS-LOO model selection via ArviZ
-- **Transaction Cost Analysis:** IHS variance stabilization + shadow slippage cost in basis points
+Level 2 book reconstruction from the Binance depth stream.
 
----
+- OFI, book imbalance, rolling z-scores
+- Event-driven backtester, SQLite storage, Streamlit dashboard
 
-### [Baku Alternative CPI](https://github.com/valiyevoktay-cmd/baku-alternative-cpi) — Independent Inflation Tracker
-> ETL pipeline computing alternative Laspeyres CPI from scraped Baku supermarket prices
+### [nordic-close](https://github.com/valiyevoktay-cmd/nordic-close)
 
-- **Bottom-Up Methodology:** Daily BeautifulSoup4 scraper → SQLAlchemy ORM → Laspeyres Index engine → Streamlit dashboard
-- **Divergence Analysis:** Surfaces gaps between real market-observed inflation and Central Bank of Azerbaijan's 4.0% target
+Multi-currency month-end close and consolidation engine.
 
----
+- IAS 21 translation, intercompany elimination, bank reconciliation
+- Integer minor units, REST API, 106 tests
 
-## ⚙️ Core Technical Stack
+### Stack
 
-| Domain | Technologies |
-| :--- | :--- |
-| Languages | Python 3.10+ (Strictly Typed) |
-| Quantitative | `numpy`, `pandas`, `scipy`, PyMC, ArviZ, Bayesian MCMC |
-| Data Engineering | `asyncio`, WebSockets, Event-Driven State Machines, SQLite WAL |
-| DevOps | Docker, GitHub Actions, `pytest` |
-| Visualization | WebGL, Plotly, Streamlit |
+Python, NumPy, pandas, SciPy, PyMC, asyncio, SQLite, Docker, pytest
 
----
-
-## 🤝 Let's Connect
-
-- **Academic:** [SSRN Profile](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771542)
-
-*All repositories are provided for research and academic purposes only. High-frequency algorithm simulation involves significant risk and complexity.*
+[SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6771542) / [LinkedIn](https://linkedin.com/in/oktay-valiyev-336bb5401)
