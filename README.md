@@ -1,4 +1,4 @@
-# Oktay Valiyev
+# OV
 
 Market microstructure, tick data, backtest auditing.
 
